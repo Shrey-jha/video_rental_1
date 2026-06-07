@@ -2,6 +2,7 @@ package com.example.rentvideo.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -13,10 +14,30 @@ import java.util.HashMap;
 public class GlobalExceptionHandler {
     @ExceptionHandler(EmailAlreadyExistsException.class)
     public ResponseEntity<Object> handleEmailAlreadyExist(EmailAlreadyExistsException e, WebRequest wr){
-        HashMap<String, Object> body = new HashMap<>();
-        body.put("TimeStamp", LocalDateTime.now());
-        body.put("Message", e.getMessage());
-        body.put("Details", wr.getDescription(false));
-        return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+        return new ResponseEntity<>(bodyBuilder(e, wr), HttpStatus.CONFLICT);
     }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Object> handleResourceNotFound(ResourceNotFoundException e, WebRequest wr){
+        return new ResponseEntity<>(bodyBuilder(e,wr), HttpStatus.NOT_FOUND);
+    }
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<Object> handleAccessDenied(AccessDeniedException e, WebRequest wr){
+        return new ResponseEntity<>(bodyBuilder(e, wr), HttpStatus.FORBIDDEN);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Object> handleAllOther(Exception e, WebRequest wr){
+        return new ResponseEntity<>(bodyBuilder(e, wr), HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+
+    private HashMap<String, Object> bodyBuilder(Exception e, WebRequest wr){
+        HashMap<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("message", e.getMessage());
+        body.put("details", wr.getDescription(false));
+        return body;
+    }
+
 }

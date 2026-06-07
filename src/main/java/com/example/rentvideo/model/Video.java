@@ -2,6 +2,7 @@ package com.example.rentvideo.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -10,6 +11,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @Entity
 @Table(name ="videos")
 public class Video {
@@ -23,5 +25,6 @@ public class Video {
 
     private String genre;
 
+    @Builder.Default
     private Boolean available = true;
 }

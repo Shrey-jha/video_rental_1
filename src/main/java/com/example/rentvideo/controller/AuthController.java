@@ -1,6 +1,7 @@
 package com.example.rentvideo.controller;
 
 import com.example.rentvideo.dto.UserRegistrationDTO;
+import com.example.rentvideo.dto.UserResponseDTO;
 import com.example.rentvideo.model.User;
 import com.example.rentvideo.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +19,8 @@ public class AuthController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<User> register(@RequestBody UserRegistrationDTO registrationDto) {
-        User registeredUser = userService.registerUser(registrationDto);
+    public ResponseEntity<UserResponseDTO> register(@RequestBody UserRegistrationDTO registrationDto) {
+        UserResponseDTO registeredUser = userService.registerUser(registrationDto);
         return new ResponseEntity<>(registeredUser, HttpStatus.CREATED);
     }
 
